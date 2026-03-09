@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Recipes | Recipe Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/recipe.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">🍽️ Recipe Management System</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="search.html" class="active">Search Recipes</a>
+            <a href="profile.html">Profile</a>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-container">
+
+        <!-- SEARCH HEADER -->
+        <div class="search-header">
+            <h1>🔍 Find Recipes</h1>
+            <p>Search from thousands of recipes based on your preferences</p>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <div class="search-bar-wrapper">
+            <input type="text" id="search-input" placeholder="Search recipes... (e.g. pasta, chicken, salad)" />
+            <button class="search-btn" onclick="searchRecipes()">Search</button>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filters-wrapper">
+            <div class="filter-group">
+                <label>Cuisine</label>
+                <select id="filter-cuisine">
+                    <option value="">All Cuisines</option>
+                    <option value="italian">Italian</option>
+                    <option value="mexican">Mexican</option>
+                    <option value="indian">Indian</option>
+                    <option value="chinese">Chinese</option>
+                    <option value="american">American</option>
+                    <option value="mediterranean">Mediterranean</option>
+                    <option value="japanese">Japanese</option>
+                    <option value="thai">Thai</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Meal Type</label>
+                <select id="filter-meal">
+                    <option value="">All Types</option>
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snack">Snack</option>
+                    <option value="dessert">Dessert</option>
+                    <option value="salad">Salad</option>
+                    <option value="soup">Soup</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Diet</label>
+                <select id="filter-diet">
+                    <option value="">All Diets</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="gluten free">Gluten Free</option>
+                    <option value="ketogenic">Ketogenic</option>
+                    <option value="paleo">Paleo</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Max Cook Time</label>
+                <select id="filter-time">
+                    <option value="">Any Time</option>
+                    <option value="15">15 mins</option>
+                    <option value="30">30 mins</option>
+                    <option value="45">45 mins</option>
+                    <option value="60">60 mins</option>
+                </select>
+            </div>
+            <button class="clear-btn" onclick="clearFilters()">Clear Filters</button>
+        </div>
+
+        <!-- RESULTS COUNT -->
+        <div id="results-info" class="results-info hidden"></div>
+
+        <!-- LOADING -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Finding delicious recipes...</p>
+        </div>
+
+        <!-- RECIPE GRID -->
+        <div id="recipe-grid" class="recipe-grid"></div>
+
+        <!-- NO RESULTS -->
+        <div id="no-results" class="no-results hidden">
+            <p>😕 No recipes found. Try different search terms or filters.</p>
+        </div>
+
+    </div>
+
+    <script src="../js/search.js"></script>
+</body>
+</html>

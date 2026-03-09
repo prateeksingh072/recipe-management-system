@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Recipe Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">🍽️ Recipe Management System</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="search.html">Search Recipes</a>
+            <a href="profile.html" class="active">Profile</a>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="profile-wrapper">
+
+            <!-- Profile Card -->
+            <div class="profile-card">
+                <div class="profile-avatar">👤</div>
+                <h2 id="profile-username">Loading...</h2>
+                <p id="profile-email">Loading...</p>
+                <span id="profile-skill" class="skill-badge">Beginner</span>
+            </div>
+
+            <!-- Edit Profile -->
+            <div class="section-card">
+                <h3>⚙️ Edit Profile</h3>
+                <div class="form-group">
+                    <label>Cooking Skill Level</label>
+                    <select id="skill_level">
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <button class="save-btn" onclick="updateProfile()">Save Profile</button>
+            </div>
+
+            <!-- Preferences -->
+            <div class="section-card">
+                <h3>🥗 Dietary Preferences</h3>
+                <div class="form-group">
+                    <label>Dietary Preference</label>
+                    <select id="dietary_preference">
+                        <option value="">None</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="gluten free">Gluten Free</option>
+                        <option value="ketogenic">Ketogenic</option>
+                        <option value="paleo">Paleo</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Allergies</label>
+                    <select id="allergy">
+                        <option value="">None</option>
+                        <option value="dairy">Dairy</option>
+                        <option value="egg">Egg</option>
+                        <option value="gluten">Gluten</option>
+                        <option value="peanut">Peanut</option>
+                        <option value="seafood">Seafood</option>
+                        <option value="tree nut">Tree Nut</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ingredients to Avoid <span>(comma separated)</span></label>
+                    <input type="text" id="avoided_ingredients" placeholder="e.g. mushrooms, olives, cilantro" />
+                </div>
+                <button class="save-btn" onclick="savePreferences()">Save Preferences</button>
+                <div id="pref-msg" class="success-msg hidden"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/profile.js"></script>
+</body>
+</html>

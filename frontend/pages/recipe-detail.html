@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Detail | Recipe Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/recipe.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">🍽️ Recipe Management System</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="search.html">Search Recipes</a>
+            <a href="profile.html">Profile</a>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-container">
+
+        <!-- BACK BUTTON -->
+        <button class="back-btn" onclick="history.back()">← Back to Search</button>
+
+        <!-- LOADING -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Loading recipe...</p>
+        </div>
+
+        <!-- RECIPE DETAIL -->
+        <div id="recipe-detail" class="recipe-detail-wrapper hidden">
+
+            <!-- HERO IMAGE -->
+            <div class="recipe-detail-hero">
+                <img id="recipe-image" src="" alt="Recipe Image" />
+                <div class="recipe-detail-hero-info">
+                    <h1 id="recipe-title"></h1>
+                    <div class="recipe-detail-meta">
+                        <span id="recipe-time">⏱️ -- mins</span>
+                        <span id="recipe-servings">👥 -- servings</span>
+                        <span id="recipe-likes">❤️ -- likes</span>
+                        <span id="recipe-cuisine">🌍 --</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIET TAGS -->
+            <div id="recipe-diets" class="recipe-card-diets" style="margin-bottom:24px;"></div>
+
+            <!-- SUMMARY -->
+            <div class="detail-card" style="margin-bottom:24px;">
+                <h3>📖 About this Recipe</h3>
+                <p id="recipe-summary" style="font-size:14px;color:#4a5568;line-height:1.7;"></p>
+            </div>
+
+            <!-- INGREDIENTS + INSTRUCTIONS -->
+            <div class="recipe-sections">
+
+                <!-- INGREDIENTS -->
+                <div class="detail-card">
+                    <h3>🛒 Ingredients</h3>
+                    <div id="ingredients-list"></div>
+                </div>
+
+                <!-- INSTRUCTIONS -->
+                <div class="detail-card">
+                    <h3>👨‍🍳 Instructions</h3>
+                    <div id="instructions-list"></div>
+                </div>
+
+            </div>
+
+            <!-- NUTRITION -->
+            <div class="detail-card" style="margin-bottom:24px;">
+                <h3>🥗 Nutrition Info</h3>
+                <div id="nutrition-grid" class="nutrition-grid"></div>
+            </div>
+
+            <!-- REVIEWS SECTION -->
+            <div class="review-section">
+                <h3>⭐ Ratings & Reviews</h3>
+
+                <!-- ADD REVIEW -->
+                <div id="review-form">
+                    <p style="font-size:14px;font-weight:600;color:#4a5568;margin-bottom:8px;">Your Rating:</p>
+                    <div class="star-rating" id="star-rating">
+                        <span class="star" onclick="setRating(1)">★</span>
+                        <span class="star" onclick="setRating(2)">★</span>
+                        <span class="star" onclick="setRating(3)">★</span>
+                        <span class="star" onclick="setRating(4)">★</span>
+                        <span class="star" onclick="setRating(5)">★</span>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="review-text" rows="3"
+                            placeholder="Share your experience with this recipe..."
+                            style="resize:vertical;"></textarea>
+                    </div>
+                    <button class="save-btn" onclick="submitReview()">Submit Review</button>
+                    <div id="review-msg" class="hidden" style="margin-top:12px;"></div>
+                </div>
+
+                <hr style="margin:24px 0;border:none;border-top:2px solid #f0f0f0;">
+
+                <!-- EXISTING REVIEWS -->
+                <div id="reviews-list">
+                    <p style="color:#718096;font-size:14px;">Loading reviews...</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/recipe.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Recipe Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">🍽️ Recipe Management System</div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="search.html">Search Recipes</a>
+            <a href="profile.html">Profile</a>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-container">
+
+        <!-- WELCOME BANNER -->
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h1>Welcome back, <span id="username">Chef</span>! 👋</h1>
+                <p>Ready to discover something delicious today?</p>
+            </div>
+            <div class="welcome-emoji">🍳</div>
+        </div>
+
+        <!-- STATS ROW -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="total-reviews">0</div>
+                    <div class="stat-label">Reviews Given</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🥗</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="diet-pref">--</div>
+                    <div class="stat-label">Dietary Preference</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🍳</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="skill-level">--</div>
+                    <div class="stat-label">Skill Level</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚫</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="allergies">--</div>
+                    <div class="stat-label">Allergy</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="section-title">Quick Actions</div>
+        <div class="quick-actions">
+            <div class="action-card" onclick="window.location.href='search.html'">
+                <div class="action-icon">🔍</div>
+                <div class="action-title">Search Recipes</div>
+                <div class="action-desc">Find recipes by name, cuisine or diet</div>
+            </div>
+            <div class="action-card" onclick="window.location.href='search.html?meal=breakfast'">
+                <div class="action-icon">🍳</div>
+                <div class="action-title">Breakfast Ideas</div>
+                <div class="action-desc">Start your day with something delicious</div>
+            </div>
+            <div class="action-card" onclick="window.location.href='search.html?meal=dinner'">
+                <div class="action-icon">🍽️</div>
+                <div class="action-title">Dinner Recipes</div>
+                <div class="action-desc">Cook a great dinner tonight</div>
+            </div>
+            <div class="action-card" onclick="window.location.href='profile.html'">
+                <div class="action-icon">⚙️</div>
+                <div class="action-title">My Profile</div>
+                <div class="action-desc">Update your preferences & skill level</div>
+            </div>
+        </div>
+
+        <!-- RECENT REVIEWS -->
+        <div class="section-title">My Recent Reviews</div>
+        <div id="recent-reviews">
+            <p style="color:#718096;font-size:14px;">Loading your reviews...</p>
+        </div>
+
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
