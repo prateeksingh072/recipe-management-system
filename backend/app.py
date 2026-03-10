@@ -57,4 +57,9 @@ from routes.recipe_routes import recipe_bp
 from routes.review_routes import review_bp
 
 app.register_blueprint(auth_bp)
-app.register_bl
+app.register_blueprint(user_bp)
+app.register_blueprint(recipe_bp)
+app.register_blueprint(review_bp)
+
+if __name__ == "__main__":
+    app.run(debug=True)

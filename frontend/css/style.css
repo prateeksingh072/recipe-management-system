@@ -151,3 +151,22 @@ body {
 .hidden {
     display: none;
 }
+
+/* ─── BACK BUTTON ────────────────────────────────────── */
+.back-btn {
+    background: none;
+    border: 2px solid #e2e8f0;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #718096;
+    cursor: pointer;
+    margin-bottom: 24px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.back-btn:hover {
+    background: #f7fafc;
+    color: #2d3748;
+}

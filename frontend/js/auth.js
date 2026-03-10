@@ -74,4 +74,6 @@ async function loginUser() {
             showError(data.error || "Login failed");
         }
     } catch (err) {
-        showError("Server error. Make sure Flask is runni
+        showError("Server error. Make sure Flask is running.");
+    }
+}
